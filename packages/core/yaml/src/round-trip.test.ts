@@ -65,6 +65,9 @@ verifies("yaml.round-trip", () => {
  */
 const parityRoot =
   process.env["HALONIC_PARITY_FIXTURES"] ??
+  (process.env["GITHUB_WORKSPACE"]
+    ? join(process.env["GITHUB_WORKSPACE"], "packages", "testing", "parity", "fixtures")
+    : undefined) ??
   join(import.meta.dirname, "..", "..", "..", "testing", "parity", "fixtures");
 
 interface Recording {
